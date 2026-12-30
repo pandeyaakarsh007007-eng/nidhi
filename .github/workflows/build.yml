@@ -9,6 +9,6 @@ jobs:
         with: { distribution: temurin, java-version: '17' }
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: '8.9' }
-      - run: unzip -o sahayak*.zip && gradle assembleDebug
+      - run : unzip -o sahayak*.zip && sed -i '/"\.Notes"/,/<\/service>/d' app/src/main/AndroidManifest.xml && gradle assembleDebug
       - uses: actions/upload-artifact@v4
         with: { name: sahayak-apk, path: app/build/outputs/apk/debug/app-debug.apk }
